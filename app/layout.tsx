@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
-  description: `${profile.tagline.en} | ${profile.tagline.id}`,
+  description: profile.tagline.en,
 };
 
 /** Pasang tema sebelum render pertama supaya tidak berkedip. */
@@ -25,7 +25,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="id"
+      lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}

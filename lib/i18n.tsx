@@ -12,9 +12,9 @@ const EVENT = "langchange";
 function read(): Lang {
   try {
     const v = window.localStorage.getItem(KEY);
-    return v === "en" ? "en" : "id";
+    return v === "id" ? "id" : "en";
   } catch {
-    return "id";
+    return "en";
   }
 }
 
@@ -40,12 +40,12 @@ export function setLang(lang: Lang) {
 
 let memo: Lang | null = null;
 
-/** Bahasa aktif. Render server selalu "id", lalu klien menyesuaikan. */
+/** Bahasa aktif. Default "en". Render server selalu "en", lalu klien menyesuaikan. */
 export function useLang(): Lang {
   return useSyncExternalStore(
     subscribe,
     () => memo ?? read(),
-    () => "id",
+    () => "en",
   );
 }
 

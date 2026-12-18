@@ -16,7 +16,7 @@ export async function generateMetadata(props: PageProps<"/projects/[slug]">): Pr
   const p = projects.find((x) => x.slug === slug);
   return {
     title: p ? `${p.customer} — ${profile.name}` : "Project",
-    description: p ? `${p.summary.en} | ${p.summary.id}` : undefined,
+    description: p ? p.summary.en : undefined,
   };
 }
 
